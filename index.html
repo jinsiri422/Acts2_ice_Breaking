@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acts2부 아이스 브레이킹</title>
+    <style>
+        /* 기본 스타일 초기화 및 전체 폰트 설정 */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            margin: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            text-align: center;
+        }
+
+        /* 스크롤 방지용 클래스 */
+        body.no-scroll {
+            overflow: hidden;
+        }
+
+        /* 상단 제목 스타일 */
+        h1 {
+            padding: 20px 10px;
+            font-size: 1.5rem;
+            color: #1a3a6e;
+        }
+
+        /* 카드 그리드 컨테이너 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            padding: 0 15px;
+            perspective: 1000px;
+        }
+
+        /* 개별 카드 컨테이너 */
+        .card {
+            aspect-ratio: 2 / 3;
+            transform-style: preserve-3d;
+            cursor: pointer;
+            transition: transform 0.7s, width 0.5s, height 0.5s, top 0.5s, left 0.5s;
+            position: relative;
+        }
+
+        /* 카드의 앞면과 뒷면 공통 스타일 */
+        .card-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            
+            /* --- 이미지 관련 핵심 스타일 --- */
+            background-size: cover; /* 이미지가 영역에 꽉 차도록 설정 */
+            background-position: center; /* 이미지를 중앙에 위치 */
+            background-repeat: no-repeat; /* 이미지가 반복되지 않도록 설정 */
+        }
+
+        /* 카드의 앞면 스타일 (이제 HTML에서 직접 이미지를 넣습니다) */
+        .card-front {
+            background-color: #ffffff; /* 이미지가 없을 경우를 대비한 배경색 */
+        }
+
+        /* 카드의 뒷면 스타일 (이제 HTML에서 직접 이미지를 넣습니다) */
+        .card-back {
+            background-color: #1a3a6e; /* 이미지가 없을 경우를 대비한 배경색 */
+            transform: rotateY(180deg);
+        }
+
+        /* 카드가 뒤집혔을 때의 상태 */
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+
+        /* 카드가 전체 화면으로 커졌을 때의 상태 */
+        .card.fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 1000;
+            border-radius: 0;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Acts2부 아이스 브레이킹</h1>
+
+    <div class="card-grid">
+        <div class="card">
+            <div class="card-face card-front" style="background-image: url('1.png');"></div>
+            <div class="card-face card-back" style="background-image: url('2.png');"></div>
+        </div>
+        <div class="card">
+            <div class="card-face card-front" style="background-image: url('1.png');"></div>
+            <div class="card-face card-back" style="background-image: url('3.png');"></div>
+        </div>
+        <div class="card">
+            <div class="card-face card-front" style="background-image: url('1.png');"></div>
+            <div class="card-face card-back" style="background-image: url('4.png');"></div>
+        </div>
+        <div class="card">
+            <div class="card-face card-front" style="background-image: url('1.png');"></div>
+            <div class="card-face card-back" style="background-image: url('5.png');"></div>
+        </div>
+        <div class="card">
+            <div class="card-face card-front" style="background-image: url('1.png');"></div>
+            <div class="card-face card-back" style="background-image: url('6.png');"></div>
+        </div>
+        <div class="card">
+            <div class="card-face card-front" style="background-image: url('1.png');"></div>
+            <div class="card-face card-back" style="background-image: url('7.png');"></div>
+        </div>
+        <div class="card">
+            <div class="card-face card-front" style="background-image: url('1.png');"></div>
+            <div class="card-face card-back" style="background-image: url('8.png');"></div>
+        </div>
+        <div class="card">
+            <div class="card-face card-front" style="background-image: url('1.png');"></div>
+            <div class="card-face card-back" style="background-image: url('9.png');"></div>
+        </div>
+        <div class="card">
+            <div class="card-face card-front" style="background-image: url('1.png');"></div>
+            <div class="card-face card-back" style="background-image: url('10.png');"></div>
+        </div>
+        <div class="card">
+            <div class="card-face card-front" style="background-image: url('1.png');"></div>
+            <div class="card-face card-back" style="background-image: url('11.png');"></div>
+        </div>
+        <div class="card">
+            <div class="card-face card-front" style="background-image: url('1.png');"></div>
+            <div class="card-face card-back" style="background-image: url('12.png');"></div>
+        </div>
+        <div class="card">
+            <div class="card-face card-front" style="background-image: url('1.png');"></div>
+            <div class="card-face card-back" style="background-image: url('13.png');"></div>
+        </div>
+    </div>
+
+    <script>
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                card.classList.toggle('flipped');
+                card.classList.toggle('fullscreen');
+                document.body.classList.toggle('no-scroll');
+            });
+        });
+    </script>
+
+</body>
+</html>
